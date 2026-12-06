@@ -20,10 +20,6 @@ html.dark {
   color: white;
 }
 
-html.light {
-  background-color: var(--gray600-colour);
-}
-
 .regclass h2 {
   background-image: linear-gradient(90deg, var(--coolg-colour), var(--neon-colour));
   background-clip: text;
