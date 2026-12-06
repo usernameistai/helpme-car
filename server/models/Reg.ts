@@ -28,7 +28,7 @@ export interface IReg extends Document {
 };
 
 const RegSchema: Schema = new Schema<IReg> (
-{
+  {
     regplate: { 
       type: String, 
       required: true,

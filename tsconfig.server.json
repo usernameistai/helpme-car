@@ -12,6 +12,7 @@
     "outDir": "dist",
     "types": ["node"],
     "verbatimModuleSyntax": false,
+    "ignoreDeprecations": "6.0" // added as compiler was moaning
   },
   "include": [
     "server/**/*",

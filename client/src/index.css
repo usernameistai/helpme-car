@@ -5,6 +5,8 @@
 :root {
   --dark-colour: #343a40;
   --slate900-colour: #0f172a;
+  --gray800-colour: #1F2937;
+  --gray600-colour: #4B5563;
   --coolg-colour: #55d6be;
   --neon-colour: hsl(55 100% 54%);
 }
@@ -14,8 +16,12 @@ html {
 }
 
 html.dark {
-  background-color: var(--slate900-colour);
+  background-color: var(--gray800-colour); /** from --slate900-colour */
   color: white;
+}
+
+html.light {
+  background-color: var(--gray600-colour);
 }
 
 .regclass h2 {
