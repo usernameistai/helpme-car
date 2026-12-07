@@ -58,7 +58,7 @@ const Navbar = () => {
     if (!items.length) return;
     
     const currentIndex = items.indexOf(document.activeElement as HTMLElement);
-    console.log(currentIndex);
+    // console.log(currentIndex);
 
     if (e.key === 'Escape') {
       setOpen(false);

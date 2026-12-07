@@ -13,7 +13,7 @@ export const createReg = async (
     req: Request<{}, {}, IReg>, 
     res: Response 
   ) => {
-    console.log("Header Check:", req.headers.authorization ? "Token present" : "Token MISSING");
+    // console.log("Header Check:", req.headers.authorization ? "Token present" : "Token MISSING");
     // console.log("POST /api/reg called", req.body);
     // console.log("All current regs:", await Reg.find());
     try {
@@ -62,8 +62,8 @@ export const createReg = async (
         try {
           // DEBUGGING LINES START
           const profileToUpdate = await Profile.findOne({ clerkId: userId });
-          console.log("🔍 Found profile to update?", !!profileToUpdate);
-          console.log("👤 Current Clerk ID from Auth:", userId);
+          // console.log("🔍 Found profile to update?", !!profileToUpdate);
+          // console.log("👤 Current Clerk ID from Auth:", userId);
           // DEBUGGING LINES END
 
           const updatedProfile = await Profile.findOneAndUpdate(
