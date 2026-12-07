@@ -30,7 +30,11 @@ app.use(
 );
 
 app.use(express.json());
-app.use(morgan("dev"));
+// app.use(morgan("dev"));
+morgan.token("path", (req) => (req.url ?? "").split("?")[0]);
+app.use(
+  morgan(":method :path :status :response-time ms - :res[content-length]")
+);
 
 // --------------------------------------------------
 // 2. Clerk Authentication
