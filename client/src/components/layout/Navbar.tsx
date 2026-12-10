@@ -11,11 +11,14 @@ import { PiSignInDuotone } from "react-icons/pi";
 import { TbLayoutDashboardFilled } from "react-icons/tb";
 import { MdSatelliteAlt } from "react-icons/md";
 import { SignedIn, SignedOut, SignInButton, SignOutButton } from "@clerk/clerk-react";
+import { useThemeStore } from "../../store/themeStore";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  // const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const menuRef = useRef<HTMLDivElement>(null);
+  const theme = useThemeStore(state => state.theme);
+  const toggleTheme = useThemeStore(state => state.toggleTheme);
 
   const navItemBase = "group relative flex items-center gap-x-1 sm:gap-x-2 p-1 sm:p-2 rounded-xl transition-all duration-300 border-b-2 border-transparent hover:border-cyan-400 hover:bg-white/10 hover:text-cyan-400";
   const navItemsOneTwo = "absolute top-10 left-1/2 -translate-x-1/2 scale-0 group-hover:scale-100 transition-all duration-200 origin-top border border-cyan-400/70 bg-slate-900/90 backdrop-blur-md text-cyan-300 text-xs py-1 px-2 rounded shadow-xl pointer-events-none lg:hidden z-50 text-center";
@@ -40,17 +43,17 @@ const Navbar = () => {
     }
   }, [open]);
 
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
+  // const toggleTheme = () => {
+  //   const newTheme = theme === 'light' ? 'dark' : 'light';
+  //   setTheme(newTheme);
+  //   localStorage.setItem('theme', newTheme);
 
-    if ( newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  };
+  //   if ( newTheme === 'dark') {
+  //     document.documentElement.classList.add('dark');
+  //   } else {
+  //     document.documentElement.classList.remove('dark');
+  //   }
+  // };
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement | HTMLUListElement>) => {
