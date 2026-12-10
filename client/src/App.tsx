@@ -22,11 +22,12 @@ import DashboardForm from "./pages/DashboardForm";
 import Leaderboard from "./pages/Leaderboard";
 import MissionBriefing from "./pages/MissionBriefing";
 import DashboardRegs from "./pages/DashboardRegs";
+import { useThemeStore } from "./store/themeStore";
 
 const App: FC = () => {
   const { regs, loading } = useRegStore();
   const { profile } = useProfileStore();
-  const theme = profile?.theme;
+  const themeStore = useThemeStore(state => state.theme);
   // Global Theme Listener, added after changes to dahsboard form
   useEffect(() => {
     const theme = profile?.theme;
@@ -42,12 +43,12 @@ const App: FC = () => {
   useEffect(() => {
     const themeColour = document.querySelector('meta[name="theme-color"]');
 
-    if (theme === "dark") {
+    if (themeStore === "dark") {
       themeColour?.setAttribute("content", "#1F2937");
     } else {
       themeColour?.setAttribute("content", "#4B5563")
     }
-  }, [theme]);
+  }, [themeStore]);
 
   return (
     <>
