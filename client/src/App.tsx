@@ -1,7 +1,8 @@
 import { useEffect, type FC } from "react";
 import { Routes, Route } from "react-router-dom";
 import { useRegStore } from "./store/useRegStore";
-import { useProfileStore } from "./store/useProfileStore";
+// import { useProfileStore } from "./store/useProfileStore";
+import { useThemeStore } from "./store/themeStore";
 
 import Layout from "./components/layout/Layout";
 import Reg from "./components/reg/Reg";
@@ -25,11 +26,12 @@ import DashboardRegs from "./pages/DashboardRegs";
 
 const App: FC = () => {
   const { regs, loading } = useRegStore();
-  const { profile } = useProfileStore();
+  // const { profile } = useProfileStore();
+  const { theme } = useThemeStore();
 
   // Global Theme Listener, added after changes to dahsboard form
   useEffect(() => {
-    const theme = profile?.theme;
+    // const theme = profile?.theme;
 
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -38,18 +40,18 @@ const App: FC = () => {
       document.documentElement.classList.add('light');
       document.documentElement.classList.remove('dark');
     }
-  }, [profile?.theme]);
+  }, [theme]);
 
   {/* Background colour for web app */}
   useEffect(() => {
     const themeColour = document.querySelector('meta[name="theme-color"]');
 
-    if (profile?.theme === "dark") {
+    if (theme === "dark") {
       themeColour?.setAttribute("content", "#1F2937");
     } else {
       themeColour?.setAttribute("content", "#4B5563")
     }
-  }, [profile?.theme]);
+  }, [theme]);
 
   return (
     <>
