@@ -7,8 +7,6 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#41533b",
-  "theme_color": "#41533b",
   "icons": [
     {
       "src": "/helpme-car-192.png",

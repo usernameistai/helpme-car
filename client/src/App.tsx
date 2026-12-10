@@ -26,6 +26,7 @@ import DashboardRegs from "./pages/DashboardRegs";
 const App: FC = () => {
   const { regs, loading } = useRegStore();
   const { profile } = useProfileStore();
+  const theme = profile?.theme;
   // Global Theme Listener, added after changes to dahsboard form
   useEffect(() => {
     const theme = profile?.theme;
@@ -36,6 +37,17 @@ const App: FC = () => {
       document.documentElement.classList.add('light');
     }
   }, [profile?.theme]);
+
+  {/* Background colour for web app */}
+  useEffect(() => {
+    const themeColour = document.querySelector('meta[name="theme-color"]');
+
+    if (theme === "dark") {
+      themeColour?.setAttribute("content", "#1F2937");
+    } else {
+      themeColour?.setAttribute("content", "#4B5563")
+    }
+  }, [theme]);
 
   return (
     <>
